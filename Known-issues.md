@@ -2,4 +2,4 @@
 * None so far
 
 # Unit tests issues
-* Test case `com.sylordis.tools.csv.reorganiser.model.ReorganiserTest.testReorganiseWithUnreadableSource(TestInfo)` not working properly. It produces an empty file and no error.
+* Unit tests with file permissions are not runnable on Windows, hence skipped.
