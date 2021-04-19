@@ -1,0 +1,176 @@
+Configuration files define what operations are to be performed by the reorganiser, i.e. which columns will the target file have, with what content, and from which content of the source file. Each row of the source file will be processed separately but in order, from top to bottom, and output in the target file in the same order as the source file, transformed according to configuration.
+They are written in [YAML](https://yaml.org/) and accept usual comments for this language.
+
+The order of the columns in the source file does not matter as to how and when you process them in the configuration file.
+
+You can find an example of configuration file in the source code ([basic.yaml](https://github.com/Sylordis/csv-reorganiser/blob/main/examples/basic.yaml)).
+
+# Configuration file structure
+
+The root of every configuration file has to be the keyword `structure`, that will have for value an array of operations, each defined in their own array entries. Each defined operation will represent a column, in provided order, in the result CSV file (see [examples](#examples) below).
+
+**Basic configuration file structure:**
+```yaml
+structure:
+- operation1
+- operation2
+[..]
+```
+
+Operations (each entry) are defined like following (`<..>` are meant to be replaced):
+```yaml
+column: <name>
+operation:
+  type: <type>
+  <property1>: <value-property1>
+  <property2>: <value-property2>
+  <property3>: <value-property3>
+  [..]
+```
+
+| Parameter | description |
+| --- | --- |
+| `name` | Name of the operation and column in the header in the target file.<br/>The name is output as is (case included) and each operation name has to be unique. |
+| `type` | Name of operation (case insensitive), see defined operations below. |
+| `properties` | Properties of the operation (case sensitive), specific to each operation. see defined operations below. |
+
+Some operations have "shortcuts" that are defined that can be used to shorten the configuration file. Such shortcuts are defined on an operation basis and not all operations have them.
+
+# Operations
+## Get
+
+**Name:** `get`
+
+*Get* operation simply takes the full content of a column to output it in the column of the target file. If the source column does not exist, an error will be raised.
+
+```yaml
+column: <column-name>
+operation:
+  type: get
+  source: <src-column>
+```
+Shortcut:
+```yaml
+column: <column-name>
+source: <src-column>
+```
+
+| Property | description |
+| --- | --- |
+| `source` | Column name of the source file to take the content from. This is case sensitive. |
+
+## Regular expression replacement
+
+**Name:** `regreplace`
+
+*Regreplace* operation takes the content of a column from the source file and performs a regular expression replacement on it to output in the target file. This regular expression must be have a Java regex syntax based on [`Pattern` Java class](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/regex/Pattern.html). If the source column does not exist, an error will be raised.
+
+```yaml
+column: <column-name>
+operation:
+  type: regreplace
+  source: <src-column>
+  pattern: <src-column>
+  replace: <replacement>
+```
+This operation has no shortcut.
+
+| Property | description |
+| --- | --- |
+| `source` | Column name of the source file to take the content from. This is case sensitive. |
+| `pattern` | Pattern to look for in the content. | 
+| `replace` | Replacement for the pattern. |
+
+## Value
+
+**Name:** `value`
+
+*Value* operation outputs a static value as content in the target file. This operation does not need any content from source file in operation to output its content.
+
+```yaml
+column: <column-name>
+operation:
+  type: value
+  value: <value>
+```
+Shortcut:
+```yaml
+column: <column-name>
+value: <value>
+```
+
+| Property | description |
+| --- | --- |
+| `value` | Static value to output. |
+
+# Example
+
+Let's take the provided [examples](https://github.com/Sylordis/csv-reorganiser/tree/main/examples) in the source code, with a fully detailed configuration:
+
+**detailed basic.yaml**
+```yaml
+structure:
+- column: Name
+  operation:
+    type: get
+    source: first_name
+- column: Identifier
+  operation:
+    type: get
+    source: id
+- column: something
+  operation:
+    type: value
+    value: s
+- column: Gender
+  operation:
+    type: regreplace
+    source: gender
+    pattern: (.).*
+    replace: $1
+```
+
+What we have there is a configuration file defining a target CSV file with 4 columns:
+1. `Name` is a shortcut to `Get` operation that takes the column `first_name` from the source and outputs its content.
+2. `Identifier` follows the same pattern as `Name`, also being a shortcut to `Get` operation, taking content from source column `id`.
+3. `something` is a shortcut to `Value` operation that simply outputs the content `s`.
+4. `Gender` is an operation `regreplace`, that takes its base content from source column `gender` and outputs only the first character.
+
+Please take note that this configuration file, when using shortcuts, can be shortened to:
+
+**basic.yaml with shortcuts:**
+```yaml
+structure:
+- column: Name
+  source: first_name
+- column: Identifier
+  source: id
+- column: something
+  value: s
+- column: Gender
+  operation:
+    type: regreplace
+    source: gender
+    pattern: (.).*
+    replace: $1
+```
+
+The resulting target CSV file will have the following header: `Name,Identifier,something,Gender`.
+
+If we take a source file that have the following content:
+```csv
+id,first_name,last_name,email,gender,ip_address
+8,Ronny,MacLaverty,rmaclaverty7@usa.gov,Male,105.14.173.88
+```
+
+Applying the previous configuration through CSV reorganiser will result in the following target file:
+```csv
+# Generated by CSV reorganiser (09/04/2021, 18:05)
+Name,Identifier,something,Gender
+Ronny,8,s,M
+```
+**Note:** Comment is automatically generated upon file generation with the timestamp of the beginning of the operation with format `dd/mm/yyyy, hh:mm`.
+
+Provided examples are just extracts of the example files provided in the repository.
+
+Running the software on [examples/basic.csv](https://github.com/Sylordis/csv-reorganiser/blob/main/examples/basic.csv), with [examples/basic.yaml](https://github.com/Sylordis/csv-reorganiser/blob/main/examples/basic.yaml) configuration, should produce [examples/result.csv](https://github.com/Sylordis/csv-reorganiser/blob/main/examples/result.csv).
