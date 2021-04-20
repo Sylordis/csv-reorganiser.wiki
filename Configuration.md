@@ -30,7 +30,7 @@ operation:
 
 | Parameter | description |
 | --- | --- |
-| `name` | Name of the operation and column in the header in the target file.<br/>The name is output as is (case included) and each operation name has to be unique. |
+| `name` | Name of the operation and column in the header in the target file.<br/>The name is output as is (case included) in the header of the target file and each operation/column name has to be unique. |
 | `type` | Name of operation (case insensitive), see defined operations below. |
 | `properties` | Properties of the operation (case sensitive), specific to each operation. see defined operations below. |
 
