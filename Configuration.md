@@ -37,6 +37,34 @@ operation:
 Some operations have "shortcuts" that are defined that can be used to shorten the configuration file. Such shortcuts are defined on an operation basis and not all operations have them.
 
 # Operations
+## Concat
+
+**Name:** `concat`
+
+"Concat" takes sources in multiple columns and constants to concatenate them together.
+
+```yaml
+column: <column-name>
+operation:
+  type: concat
+  values:
+    - <string or column name>
+    - <string or column name>
+    - ..
+```
+Shortcut:
+```yaml
+column: <column-name>
+concat:
+  - <string or column name>
+  - <string or column name>
+  - ..
+```
+
+| Property | description |
+| --- | --- |
+| `values` | List of entries, each being either a column name of the source file to take the content from (case sensitive) or a string to take as is. |
+
 ## Get
 
 **Name:** `get`
