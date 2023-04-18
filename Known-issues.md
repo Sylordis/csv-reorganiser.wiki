@@ -1,3 +1,5 @@
+See also https://github.com/Sylordis/csv-reorganiser/issues
+
 # Software issues
 * None so far
 
