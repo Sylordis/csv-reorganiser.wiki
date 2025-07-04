@@ -3,9 +3,9 @@ Welcome to the csv-reorganiser wiki!
 I hope this project is interesting to you and will help you in your daily life.
 
 * [How to use the software](https://github.com/Sylordis/csv-reorganiser/blob/main/README.md#executing-program)
-* [How to create a configuration file](Configuration)
-  * [How to create a Chess configuration file](Configuration/Chess)
-  * [How to create a Hyde configuration file](Configuration/Hyde)
+* [How to create a configuration file...](Configuration)
+  * [... for Hyde engine](Hyde-engine)
+  * [... for Chess engine](Chess-engine)
 * [Operations definition](Operations-definition)
 * [Known issues](Known-issues) (software/tests)
 * [Foreseen improvements](https://github.com/Sylordis/csv-reorganiser/projects/1)
