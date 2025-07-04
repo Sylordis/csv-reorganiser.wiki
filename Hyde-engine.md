@@ -74,14 +74,6 @@ All filters are written in lowercase.
 
 Example: `{{field|filter1:arg1:arg2:arg3|filter2|filter3:abc}}`
 
-## Capitalize
-
-**Configuration name:** `capitalize`
-
-Changes all characters to the uppercase.
-
-**Arguments:** this filter does not accept any arguments.
-
 ## Lower
 
 **Configuration name:** `lower`
