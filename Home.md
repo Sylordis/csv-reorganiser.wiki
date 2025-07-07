@@ -22,20 +22,39 @@ This is applicable for the whole wiki.
 
 # Performance
 
-This software was tested upon 3 sets of data, each with 100, 1000 and 10,000 entries (located in https://github.com/Sylordis/csv-reorganiser/tree/main/resources/performance), repeated 100 times each to measure performance.
-The following measures were reported (in seconds):
+This software was tested upon 3 sets of data, each with 100, 1000 and 10,000 entries (located in https://github.com/Sylordis/csv-reorganiser/tree/main/resources/performance), for both Chess and Hyde engine.
+The following measures were reported:
 
-    $ avg_time 100 "java -jar target/csv-reorganiser-1.1-SNAPSHOT.jar resources/examples/basic.yaml resources/performance/test_data_100.csv testy-result.csv"
-    real 0.038800
-    user 0.001600
-    sys 0.030600
+## Chess
 
-    $ avg_time 100 "java -jar target/csv-reorganiser-1.1-SNAPSHOT.jar resources/examples/basic.yaml resources/performance/test_data_1k.csv testy-result.csv"
-    real 0.036800
-    user 0.002100
-    sys 0.031800
+	$ time java -jar csv-reorganiser-app/build/libs/csv-reorganiser-app-all.jar csv-reorganiser-app/src/test/resources/samples/config-chess.yaml csv-reorganiser-app/src/test/resources/performance/test_data_100.csv tmp/testy-hyde-100.csv
+	real    0m2.128s
+	user    0m0.015s
+	sys     0m0.031s
 
-    $ avg_time 100 "java -jar target/csv-reorganiser-1.1-SNAPSHOT.jar resources/examples/basic.yaml resources/performance/test_data_10k.csv testy-result.csv"
-    real 0.037800
-    user 0.002100
-    sys 0.029500
+	$ time java -jar csv-reorganiser-app/build/libs/csv-reorganiser-app-all.jar csv-reorganiser-app/src/test/resources/samples/config-chess.yaml csv-reorganiser-app/src/test/resources/performance/test_data_1k.csv tmp/testy-hyde-1k.csv
+	real    0m2.162s
+	user    0m0.000s
+	sys     0m0.046s
+
+	$ time java -jar csv-reorganiser-app/build/libs/csv-reorganiser-app-all.jar csv-reorganiser-app/src/test/resources/samples/config-chess.yaml csv-reorganiser-app/src/test/resources/performance/test_data_10k.csv tmp/testy-hyde-10k.csv
+	real    0m2.300s
+	user    0m0.000s
+	sys     0m0.045s
+
+## Hyde
+
+	$ time java -jar csv-reorganiser-app/build/libs/csv-reorganiser-app-all.jar csv-reorganiser-app/src/test/resources/samples/config-hyde.yaml csv-reorganiser-app/src/test/resources/performance/test_data_100.csv tmp/testy-hyde-100.csv
+	real    0m1.642s
+	user    0m0.015s
+	sys     0m0.046s
+
+	$ time java -jar csv-reorganiser-app/build/libs/csv-reorganiser-app-all.jar csv-reorganiser-app/src/test/resources/samples/config-hyde.yaml csv-reorganiser-app/src/test/resources/performance/test_data_1k.csv tmp/testy-hyde-1k.csv
+	real    0m1.675s
+	user    0m0.015s
+	sys     0m0.031s
+	 
+	$ time java -jar csv-reorganiser-app/build/libs/csv-reorganiser-app-all.jar csv-reorganiser-app/src/test/resources/samples/config-hyde.yaml csv-reorganiser-app/src/test/resources/performance/test_data_10k.csv tmp/testy-hyde-10k.csv
+	real    0m1.867s
+	user    0m0.015s
+	sys     0m0.045s
