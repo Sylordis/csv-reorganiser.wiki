@@ -74,6 +74,34 @@ All filters are written in lowercase.
 
 Example: `{{field|filter1:arg1:arg2:arg3|filter2|filter3:abc}}`
 
+## CapFirst
+
+**Configuration name:** `capfirst`
+
+Capitalises the first character of the string.
+
+**Arguments:** this filter does not accept any arguments.
+
+## Default
+
+**Configuration name:** `default`
+
+Outputs a new default value if the previous output is null or empty.
+
+**Arguments:**
+
+| Argument | position | type | required? | description |
+| --- | :---: | --- | :---: | --- |
+| `value` | 1 | String | y | Default value to provide. |
+
+## Length
+
+**Configuration name:** `length`
+
+Outputs the length of the provided string.
+
+**Arguments:** this filter does not accept any arguments.
+
 ## Lower
 
 **Configuration name:** `lower`
@@ -81,6 +109,19 @@ Example: `{{field|filter1:arg1:arg2:arg3|filter2|filter3:abc}}`
 Changes all characters to the lowercase.
 
 **Arguments:** this filter does not accept any arguments.
+
+## Replace
+
+**Configuration name:** `replace`
+
+Performs a regular expression replacement on the source string.
+
+**Arguments:**
+
+| Argument | position | type | required? | description |
+| --- | :---: | --- | :---: | --- |
+| `pattern` | 1 | string | y | Pattern to look for in the content as defined by [Java Pattern](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html). |
+| `replacement` | 2 | string | y | Replacement to replace the identified patterns in the source string. Use `$X` to replace by capture group number X. |
 
 ## Substring
 
@@ -95,18 +136,18 @@ Extracts a portion of the source string.
 | `start` | 1 | int | y | Start index of the substring. |
 | `end` | 2 | int | n | End index of the substring (excluded) or until the end of the string if not specified. |
 
-## Replace
+## Truncate
 
-**Configuration name:** `replace`
+**Configuration name:** `truncate`
 
-Performs a regular expression replacement on the source string.
+Truncates the provided string if it is strictly longer than a certain length.
 
 **Arguments:**
 
 | Argument | position | type | required? | description |
 | --- | :---: | --- | :---: | --- |
-| `pattern` | 1 | string | y | Pattern to look for in the content as defined by [Java Pattern](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html). |
-| `replacement` | 2 | string | y | Replacement to replace the identified patterns in the source string. Use `$X` to replace by capture group number X. |
+| `length` | 1 | int | y | Length to which to truncate the provided entry. |
+| `ellipsis` | 2 | string | n | Ellipsis to put when truncated. Default is `...`. |
 
 ## Upper
 
